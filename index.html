@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Arcade Fighters</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.cdnfonts.com/css/pixeloid-sans" rel="stylesheet">
+</head>
+<body>
+  <!-- TELA DE PRESS START -->
+  <div id="press-start-screen">
+    <h1>SUPER ARCADE FIGHTERS</h1>
+    <p id="press-start-text">Pressione Enter</p>
+  </div>
+
+  <!-- MENU PRINCIPAL -->
+  <div id="main-menu">
+    <h1 id="menu-text">Super Arcade Fighters</h1>
+    <div class="menu-button" id="btn-play">Jogar</div>
+    <div class="menu-button" id="btn-settings">Configurações</div>
+    <div class="menu-button" id="btn-credits">Créditos</div>
+    <div class="menu-button" id="btn-exit">Sair</div>
+  </div>
+
+  <!-- TELA DE CONFIGURAÇÕES -->
+<div id="settings-screen" style="display: none;">
+  <h2>Configurações</h2>
+
+  <div class="settings-section">
+    <label for="music-volume">🎵 Volume da Música</label>
+    <input type="range" id="music-volume" min="0" max="1" step="0.01" value="0.5">
+  </div>
+
+  <div class="settings-section">
+    <label for="sfx-volume">🔊 Volume dos Efeitos</label>
+    <input type="range" id="sfx-volume" min="0" max="1" step="0.01" value="0.5">
+  </div>
+
+  <div class="settings-section">
+    <label for="fullscreen-toggle">🖥️ Tela Cheia</label>
+    <input type="checkbox" id="fullscreen-toggle">
+  </div>
+
+  <hr style="margin: 20px 0; width: 300px; border: 1px solid var(--color-accent);">
+
+  <h3 style="color: var(--color-accent); margin-bottom: 10px;">🎮 Controles</h3>
+
+  <div class="binds-container">
+    <div class="bind-column">
+      <h4>Player 1</h4>
+      <div class="bind-row"><span>Esquerda:</span> <button id="bind-p1-left" class="bind-btn">A</button></div>
+      <div class="bind-row"><span>Direita:</span> <button id="bind-p1-right" class="bind-btn">D</button></div>
+      <div class="bind-row"><span>Pular:</span> <button id="bind-p1-jump" class="bind-btn">W</button></div>
+      <div class="bind-row"><span>Atacar:</span> <button id="bind-p1-attack" class="bind-btn">F</button></div>
+    </div>
+
+    <div class="bind-column">
+      <h4>Player 2</h4>
+      <div class="bind-row"><span>Esquerda:</span> <button id="bind-p2-left" class="bind-btn">←</button></div>
+      <div class="bind-row"><span>Direita:</span> <button id="bind-p2-right" class="bind-btn">→</button></div>
+      <div class="bind-row"><span>Pular:</span> <button id="bind-p2-jump" class="bind-btn">↑</button></div>
+      <div class="bind-row"><span>Atacar:</span> <button id="bind-p2-attack" class="bind-btn">Enter</button></div>
+    </div>
+  </div>
+
+  <div class="settings-buttons">
+    <button id="btn-back-settings">Voltar</button>
+  </div>
+</div>
+
+
+  <!-- SELEÇÃO DE MAPA -->
+  <div id="map-select" class="select-screen">
+    <h2>Selecione o Mapa</h2>
+    <div class="map-list">
+      <div class="map-thumbnail" data-map="street1">
+        <img src="assets/backgrounds/street1.png" alt="Street">
+      </div>
+      <div class="map-thumbnail" data-map="street2">
+        <img src="assets/backgrounds/street2.png" alt="Dojo">
+      </div>
+      <div class="map-thumbnail" data-map="street3">
+        <img src="assets/backgrounds/street3.png" alt="Forest">
+      </div>
+      <div class="map-thumbnail" data-map="street4">
+        <img src="assets/backgrounds/street4.png" alt="Volcano">
+      </div>
+    </div>
+    <p id="instruct">Use as setas ← → para escolher, ou pressione <strong>R</strong> para aleatório</p>
+  </div>
+
+  <!-- SELEÇÃO DE PERSONAGEM -->
+  <div id="character-select">
+    <h1>Escolha seu Lutador</h1>
+    <div id="portraits">
+      <div class="portrait" data-character="samurai"><img src="assets/portraits/samurai.png" alt="Samurai"></div>
+      <div class="portrait" data-character="martial_hero"><img src="assets/portraits/martial_hero.png" alt="Martial Hero"></div>
+      <div class="portrait" data-character="hooded_protagonist"><img src="assets/portraits/hooded_protagonist.png" alt="Hooded Protagonist"></div>
+      <div class="portrait" data-character="jotem"><img src="assets/portraits/jotem.png" alt="Jotem"></div>
+      <div class="portrait" data-character="kobold"><img src="assets/portraits/kobold.png" alt="Kobold"></div>
+      <div class="portrait" data-character="knight"><img src="assets/portraits/knight.png" alt="Knight"></div>
+    </div>
+    <div id="player-labels">
+      <div id="label-p1" class="player-label">P1</div>
+      <div id="label-p2" class="player-label">P2</div>
+    </div>
+    <p id="instruction">Player 1: W/A/S/D + F | Player 2: Setas + Enter</p>
+  </div>
+
+  <!-- Credits screen -->
+<section id="credits-screen" class="screen credits-screen" aria-hidden="true" role="dialog" aria-label="Créditos">
+  <div class="credits-inner">
+    <header class="credits-header">
+      <h2>Créditos</h2>
+      <div class="credits-controls">
+        <button id="credits-playpause" class="btn small">Pausar</button>
+        <button id="credits-back" class="btn small">Voltar</button>
+      </div>
+    </header>
+
+    <div id="credits-viewport" class="credits-viewport" tabindex="0" aria-live="polite">
+      <ul id="credits-list" class="credits-list">
+        <!-- Exemplo de linhas - substitui ou deixe vazio e popule via JS -->
+        <li><strong>Equipe</strong></li>
+        <li>Direção: Fulano de Tal</li>
+        <li>Design: Ciclana Silva</li>
+        <li>Programação: Seu Nome</li>
+        <li>Trilha sonora: Nome do Artista</li>
+        <li><strong>Testes</strong></li>
+        <li>QA 1</li>
+        <li>QA 2</li>
+        <li><strong>Obrigado por jogar!</strong></li>
+      </ul>
+    </div>
+
+    <footer class="credits-footer">
+      <label class="speed-control">
+        Velocidade
+        <input id="credits-speed" type="range" min="10" max="180" value="50" />
+      </label>
+      <div class="credits-help">Use ↑↓ / PageUp PageDown / roda do mouse para navegar. ESC para voltar.</div>
+    </footer>
+  </div>
+</section>
+
+  <!-- TELA DE CONTAGEM -->
+  <div id="countdown-screen" style="display:none;">
+    <span id="countdown-text"></span>
+  </div>
+
+  <!-- UI DE BATALHA -->
+  <div id="ui">
+    <div id="player1-ui">
+      <div id="player1-name" class="player-name"></div>
+      <div id="player1-health" class="health-bar"><div class="health"></div></div>
+    </div>
+    <div id="player2-ui">
+      <div id="player2-name" class="player-name"></div>
+      <div id="player2-health" class="health-bar"><div class="health"></div></div>
+    </div>
+  </div>
+
+  <!-- PAUSE MENU -->
+  <div id="pause-menu" style="display:none;">
+    <button onclick="resumeGame()">Continuar</button>
+    <button onclick="restartGame()">Reiniciar</button>
+    <button onclick="openSettings()">Configurações</button>
+    <button onclick="goToMenu()">Sair</button>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="game-over-screen" style="display:none;">
+    <div id="game-over-text"></div>
+    <button id="btn-restart">Voltar ao Menu</button>
+  </div>
+
+  <!-- CANVAS -->
+  <canvas id="gameCanvas" style="display:none;"></canvas>
+
+  <!-- Áudios -->
+  <audio id="hitSound" src="assets/audio/sfx/kick.wav"></audio>
+  <audio id="winSound" src="assets/audio/victory.mp3"></audio>
+  <audio id="bgm" src="assets/audio/music/battle_theme.mp3" loop autoplay></audio>
+  <audio id="countdownSound" src="assets/audio/sfx/countdown.mp3"></audio>
+  <audio id="battleMusic" src="assets/audio/music/battle_theme2.mp3" loop></audio>
+  <audio id="team1" src="assets/audio/sfx/team1.mp3"></audio>
+  <audio id="team2" src="assets/audio/sfx/team2.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
